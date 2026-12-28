@@ -4,6 +4,7 @@ import { localDay } from '../core/rules.ts';
 import type { Activity, Project, State } from '../core/schema.ts';
 import { NexusService, type ActivityInput, type Actor, type Index, type ProjectInput } from '../core/service.ts';
 import { CONNECT_VIEW, notePath } from '../interop/connect.ts';
+import { language, startTranslation, tr } from './i18n.ts';
 import { FormModal, NoteModal, priorityOptions, stateOptions, type Field } from './modals.ts';
 import { ObsidianPort } from './obsidian-port.ts';
 import { NexusSettings } from './settings.ts';
@@ -28,20 +29,21 @@ export default class NexusPlugin extends Plugin {
     this.knownAccess = accessOf(this.config);
     this.service = new NexusService(new ObsidianPort(this.app, () => this.config), () => this.config);
     addIcon('graph-nexus', ICON);
+    this.register(startTranslation());
     this.registerView(VIEW_TYPE, (leaf) => new NexusView(leaf, this));
-    this.addRibbonIcon('graph-nexus', 'Abrir Graph Nexus', () => void this.activate());
+    this.addRibbonIcon('graph-nexus', tr('Abrir Graph Nexus'), () => void this.activate());
     this.addSettingTab(new NexusSettings(this.app, this));
 
-    this.addCommand({ id: 'abrir', name: 'Abrir painel', callback: () => void this.activate() });
-    this.addCommand({ id: 'novo-projeto', name: 'Novo projeto', callback: () => this.editProject() });
+    this.addCommand({ id: 'abrir', name: tr('Abrir painel'), callback: () => void this.activate() });
+    this.addCommand({ id: 'novo-projeto', name: tr('Novo projeto'), callback: () => this.editProject() });
     this.addCommand({
       id: 'nova-atividade',
-      name: 'Nova atividade',
+      name: tr('Nova atividade'),
       callback: () => void this.service.load().then((i) => this.editActivity(i)),
     });
     this.addCommand({
       id: 'acompanhar-nota',
-      name: 'Acompanhar a nota atual como projeto',
+      name: tr('Acompanhar a nota atual como projeto'),
       checkCallback: (checking) => {
         const file = this.app.workspace.getActiveFile();
         if (!file || file.extension !== 'md') return false;
@@ -53,10 +55,10 @@ export default class NexusPlugin extends Plugin {
       this.app.workspace.on('file-menu', (menu, file) => {
         if (file instanceof TFolder && !file.isRoot()) {
           menu.addItem((i) =>
-            i.setTitle('Acompanhar pasta no Nexus').setIcon('graph-nexus').onClick(() => void this.followFolder(file.path)),
+            i.setTitle(tr('Acompanhar pasta no Nexus')).setIcon('graph-nexus').onClick(() => void this.followFolder(file.path)),
           );
         } else if (file instanceof TFile && file.extension === 'md') {
-          menu.addItem((i) => i.setTitle('Acompanhar nota como projeto').setIcon('graph-nexus').onClick(() => void this.follow(file)));
+          menu.addItem((i) => i.setTitle(tr('Acompanhar nota como projeto')).setIcon('graph-nexus').onClick(() => void this.follow(file)));
         }
       }),
     );

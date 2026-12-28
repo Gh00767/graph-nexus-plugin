@@ -1,5 +1,6 @@
 import { PluginSettingTab, Setting, type App } from 'obsidian';
 import { DEFAULT_CONFIG, cleanPath, type AgentAccess } from '../core/scope.ts';
+import { language, languageChoice, setLanguage, translate, type LanguageChoice } from './i18n.ts';
 import { agentSettings } from './agent-settings.ts';
 import type NexusPlugin from './main.ts';
 import { uiState, type UiState } from './ui/types.ts';
@@ -24,6 +25,7 @@ export class NexusSettings extends PluginSettingTab {
     const choice = (name: string, desc: string, options: Record<string, string>, value: string, set: (v: string) => void) =>
       new Setting(el).setName(name).setDesc(desc).addDropdown((d) => d.addOptions(options).setValue(value).onChange(set));
 
+    choice(language() === 'pt' ? 'Idioma' : 'Language', language() === 'pt' ? 'Nomes de comandos mudam ao recarregar o plugin.' : 'Command names change after reloading the plugin.', { auto: 'Auto', pt: 'Português', en: 'English' }, languageChoice(), (v) => { setLanguage(v as LanguageChoice); this.display(); });
     group('Aparência');
     choice('Densidade', 'Espaçamento de cartões e listas.', { confortavel: 'Confortável', compacta: 'Compacta' }, state.density, (v) => ui({ density: v as UiState['density'] }));
     choice('Cor de destaque', 'Do tema do Obsidian ou o verde-azulado do Nexus.', { tema: 'Do tema', nexus: 'Verde-azulado' }, state.accent, (v) => ui({ accent: v as UiState['accent'] }));
@@ -86,6 +88,7 @@ export class NexusSettings extends PluginSettingTab {
     new Setting(el).setName('Histórico').setDesc('Uma nota por projeto e mês, em Historico/. Apague ou mova notas antigas quando quiser.');
     new Setting(el).setName('Desempenho').setDesc('Notas inalteradas ficam em cache; a tela só se atualiza quando algo muda e está visível.');
     new Setting(el).setName('Graph Connect').setDesc('Detectado automaticamente e usado somente para leitura. Nada a configurar.');
+    translate(el);
   }
 
   hide(): void {

@@ -2,11 +2,13 @@
 
 **Alpha experimental.** Plugin do Obsidian para acompanhar projetos, atividades e prioridades em notas Markdown, e entregar a uma IA local um contexto compacto. Sem conta, sem chave de API e sem acesso à rede.
 
-A interface está **somente em português**. [English](README.md)
+A interface está em **português e inglês** (Configurações → Graph Nexus → Idioma; *Auto* segue o Obsidian e o sistema).
+
+![Painel do Graph Nexus](docs/panel-pt.png)
 
 ## Instalar
 
-1. Baixe `graph-nexus-0.4.0.zip` em [Releases](https://github.com/Gh00767/graph-nexus-plugin/releases).
+1. Baixe `graph-nexus-0.5.0.zip` em [Releases](https://github.com/Gh00767/graph-nexus-plugin/releases).
 2. Extraia `manifest.json`, `main.js` e `styles.css` para `<cofre>/.obsidian/plugins/graph-nexus/`.
 3. No Obsidian: Configurações → Plugins da comunidade → ative **Graph Nexus**.
 4. Abra pelo ícone na barra lateral ou pelo comando **Graph Nexus: Abrir painel**.
